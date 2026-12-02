@@ -18,50 +18,7 @@ PhishGuard AI watches a Gmail inbox and analyses every new email within seconds.
 
 ## How It Works
 
-```
-New email (Gmail IMAP IDLE)
-        │
-        ▼
-Stage 1 – Fast ML scan
-  • SVM spam model on email text
-  • DistilBERT on every link
-  • SPF / DKIM / DMARC + spoofing checks
-  • Content lures + dangerous attachments
-        │
-        ├── clearly safe ──────────────► Verdict
-        ▼
-Stage 2 – Multi-agent investigation (LangGraph + Groq)
-  Supervisor (plan)
-     ├─ Email Analysis agent   (content & intent)
-     ├─ URL / Domain agent     (safe page fetch + WHOIS age)
-     └─ Threat Intel agent     (Google Safe Browsing)
-  Evidence Verifier → Risk Assessment → Reporting
-        │
-        ▼
-Risk score 0–100 → Legitimate / Suspicious / Phishing / Malicious
-        │
-        ▼
-Streamlit dashboard (report + Quarantine / Mark safe / Re-run)
-```
-
-| Risk score | Verdict |
-|---|---|
-| 0 – 29 | Legitimate |
-| 30 – 59 | Suspicious |
-| 60 – 84 | Phishing |
-| 85 – 100 | Malicious |
-
-## Tech Stack
-
-| Area | Technology |
-|---|---|
-| ML models | scikit-learn (TF-IDF + Linear SVM), PyTorch, Hugging Face Transformers (DistilBERT) |
-| Agents | LangGraph, LangChain, Groq API (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`) |
-| Email | IMAP (`imap-tools`), Gmail App Password |
-| Threat intel | Google Safe Browsing v4, WHOIS, safe HTML fetch |
-| UI | Streamlit |
-| Storage | SQLite |
-| Deployment | Docker, Docker Compose, Cloudflare Tunnel |
+When a new email arrives, the inbox monitor picks it up through Gmail IMAP IDLE and runs a fast first-stage scan. The Linear SVM (TF-IDF) model checks the email text for spam, and the DistilBERT model scores every link for phishing. The sender's SPF, DKIM and DMARC results are checked for spoofing, and the text is scanned for phishing lures and dangerous attachments. A clearly safe email gets its verdict straight away. A risky or uncertain one is passed to a multi-agent investigation built with LangGraph and Groq LLMs (`gpt-oss-120b` and `gpt-oss-20b`). A Supervisor agent plans the investigation, and three agents then work in parallel: the Email Analysis agent studies the content and intent, the URL/Domain agent fetches the suspicious pages safely and checks each domain's age with WHOIS, and the Threat Intel agent checks the links against Google Safe Browsing. An Evidence Verifier cross-checks their findings before every signal is combined into a risk score from 0 to 100. A score from 0 to 29 is Legitimate, 30 to 59 is Suspicious, 60 to 84 is Phishing, and 85 or more is Malicious. The verdict and a full report appear in the Streamlit dashboard, where the user can quarantine the email, mark it safe or run the analysis again. Results are stored in SQLite, and the whole system runs with Docker Compose, with an optional Cloudflare Tunnel for public access.
 
 ## Datasets
 
