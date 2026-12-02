@@ -145,7 +145,7 @@ Gmail does not accept your normal password over IMAP. You need an **App Password
    EMAIL_APP_PASSWORD=abcdefghijklmnop
    ```
 
-> If Google says *"We couldn't verify it's you"*, sign in once from your usual browser or phone, complete the security check, and then try again.
+
 
 ### `GOOGLE_SAFE_BROWSING_KEY` (optional, free)
 
