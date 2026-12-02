@@ -1,0 +1,51 @@
+# PhishGuard AI
+#   docker compose up -d --build     -> dashboard on http://localhost:8501
+#   docker compose logs -f worker    -> watch the Gmail inbox monitor
+#   docker compose down              -> stop
+# Secrets (GROQ_API_KEY, EMAIL_USER, EMAIL_APP_PASSWORD, GOOGLE_SAFE_BROWSING_KEY) come from .env.
+
+x-phishguard: &phishguard
+  build: .
+  image: phishguard-ai:latest
+  env_file: .env
+  volumes:
+    - ./data:/app/data           # SQLite DB + start_date.txt (shared by both services)
+    - ./reports:/app/reports
+    - ./config.yaml:/app/config.yaml:ro   # edit config without rebuilding
+  restart: unless-stopped
+
+services:
+  # Streamlit dashboard. The monitor runs in its own service, so it is switched off here.
+  app:
+    <<: *phishguard
+    container_name: phishguard-app
+    environment:
+      PHISHGUARD_WORKER: "0"
+    ports:
+      - "8501:8501"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    depends_on:
+      - worker
+
+  # Real-time Gmail monitor (IMAP IDLE) - analyses new mail even when nobody has the dashboard open.
+  worker:
+    <<: *phishguard
+    container_name: phishguard-worker
+    command: ["python", "-m", "phishguard.worker"]
+
+  # Cloudflare quick tunnel -> public https://*.trycloudflare.com link to the dashboard.
+  # Get the link:  docker compose logs tunnel | findstr trycloudflare
+  # NOTE: anyone with the link can open the dashboard (no login). The link changes on every restart.
+  tunnel:
+    image: cloudflare/cloudflared:2026.8.3
+    container_name: phishguard-tunnel
+    command: ["tunnel", "--no-autoupdate", "--url", "http://app:8501"]
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy

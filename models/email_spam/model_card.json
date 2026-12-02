@@ -1,0 +1,49 @@
+{
+  "project": "PhishGuardAI - Spam Email Detection",
+  "trained_at": "2026-11-11T07:24:25",
+  "dataset": "/workspace/PhishGuardAI/datasets/spam_detection_dataset/spam_Emails_data.csv",
+  "rows_after_cleaning": 695,
+  "split": {
+    "train": 556,
+    "val": 69,
+    "test": 70
+  },
+  "label_map": {
+    "Ham": 0,
+    "Spam": 1
+  },
+  "best_model": "Linear SVM (TF-IDF)",
+  "best_model_file": "linear_svm.joblib",
+  "files": {
+    "Multinomial Naive Bayes": "naive_bayes.joblib",
+    "Linear SVM (TF-IDF)": "linear_svm.joblib",
+    "DistilBERT": "distilbert"
+  },
+  "preprocessing": {
+    "function": "preprocess.clean_text",
+    "max_chars": 20000
+  },
+  "hyperparameters": {
+    "naive_bayes_alpha": 0.05,
+    "svm_C": 0.3,
+    "tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.95,
+      "max_features": 100000,
+      "sublinear_tf": true,
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "distilbert": {
+      "base": "distilbert-base-uncased",
+      "max_len": 256,
+      "epochs": 2,
+      "batch": 64,
+      "train_sample": 50000
+    }
+  },
+  "seed": 42
+}

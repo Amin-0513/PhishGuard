@@ -1,0 +1,68 @@
+{
+  "project": "PhishGuardAI - Phishing Website Detection",
+  "trained_at": "2026-11-11T07:19:00",
+  "dataset": {
+    "source": "huggingface.co/datasets/phreshphish/phreshphish",
+    "train": "/workspace/PhishGuardAI/datasets/email_phishing_detection_dataset/train.parquet",
+    "test": "/workspace/PhishGuardAI/datasets/email_phishing_detection_dataset/test.parquet"
+  },
+  "rows_after_cleaning": {
+    "train_full": 20000,
+    "test": 5000
+  },
+  "split": {
+    "train": 18000,
+    "val": 2000,
+    "test": 5000
+  },
+  "label_map": {
+    "Benign": 0,
+    "Phish": 1
+  },
+  "input": "raw (url, html) -> preprocess.prepare() -> {'url', 'text'}",
+  "best_model": "DistilBERT",
+  "best_model_file": "distilbert",
+  "files": {
+    "Multinomial Naive Bayes": "naive_bayes.joblib",
+    "Linear SVM (TF-IDF)": "linear_svm.joblib",
+    "DistilBERT": "distilbert"
+  },
+  "preprocessing": {
+    "function": "preprocess.prepare",
+    "max_text_chars": 5000
+  },
+  "hyperparameters": {
+    "naive_bayes_alpha": 0.01,
+    "svm_C": 3.0,
+    "url_tfidf": {
+      "analyzer": "char_wb",
+      "ngram_range": [
+        3,
+        5
+      ],
+      "min_df": 3,
+      "max_features": 150000,
+      "sublinear_tf": true,
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "text_tfidf": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.95,
+      "max_features": 150000,
+      "sublinear_tf": true,
+      "dtype": "<class 'numpy.float32'>"
+    },
+    "distilbert": {
+      "base": "distilbert-base-uncased",
+      "max_len": 256,
+      "epochs": 3,
+      "batch": 64,
+      "train_sample": null
+    }
+  },
+  "seed": 42
+}

@@ -1,0 +1,18 @@
+From: "Sara Ahmed" <sara.ahmed@university.edu.pk>
+To: team@university.edu.pk
+Subject: FYP meeting moved to Thursday 3pm
+Date: Tue, 10 Nov 2026 13:30:00 +0500
+Message-ID: <sample-legit-0003@university.edu.pk>
+Authentication-Results: mx.google.com; spf=pass smtp.mailfrom=university.edu.pk; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi everyone,
+
+The weekly FYP progress meeting is moved to Thursday at 3pm in Lab 2 because of the
+department seminar on Wednesday. Please bring your updated slides and the latest test results.
+
+The agenda is in the shared folder: https://docs.python.org/3/tutorial/index.html
+
+Thanks,
+Sara

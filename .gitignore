@@ -1,0 +1,24 @@
+# Secrets
+.env
+
+# Runtime data (SQLite DB with analysed emails, reports)
+data/
+reports/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large training artefacts (download / regenerate instead - see README)
+training/models/
+training/datasets/email_phishing_detection_dataset/*.parquet
+
+# Editors / OS
+.vscode/
+.idea/
+.claude/
+Thumbs.db
+.DS_Store

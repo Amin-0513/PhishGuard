@@ -1,0 +1,15 @@
+.venv/
+.env
+.env.*
+data/
+reports/
+tests/
+samples/
+.pytest_cache/
+**/__pycache__/
+*.pyc
+models/**/training_args.bin
+.git/
+.vscode/
+Dockerfile
+docker-compose.yml

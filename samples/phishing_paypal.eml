@@ -1,0 +1,19 @@
+From: "PayPal Security" <service@paypa1-account-verify.xyz>
+Reply-To: support-desk@mail-recovery.top
+Return-Path: <bounce@mail-recovery.top>
+To: you@example.com
+Subject: Urgent: Your account has been limited - verify within 24 hours
+Date: Tue, 10 Nov 2026 09:14:00 +0500
+Message-ID: <sample-phish-0001@paypa1-account-verify.xyz>
+Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=paypa1-account-verify.xyz; dkim=none; dmarc=fail
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We detected unusual activity on your account and it has been <b>temporarily limited</b>.
+To avoid permanent suspension you must confirm your identity within 24 hours.</p>
+<p><a href="http://paypa1-account-verify.xyz/secure/login/webscr?cmd=verify">https://www.paypal.com/myaccount/verify</a></p>
+<p>If you do not verify, your funds will be frozen.</p>
+<p>Thank you,<br>PayPal Security Team</p>
+</body></html>

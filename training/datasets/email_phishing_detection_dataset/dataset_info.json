@@ -1,0 +1,18 @@
+{
+  "source": "huggingface.co/datasets/phreshphish/phreshphish",
+  "license": "CC-BY-4.0",
+  "train_rows": 20000,
+  "test_rows": 5000,
+  "max_html_chars": 20000,
+  "seed": 42,
+  "columns": [
+    "sha256",
+    "url",
+    "label",
+    "target",
+    "date",
+    "lang",
+    "lang_score",
+    "html"
+  ]
+}

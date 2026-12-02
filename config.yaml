@@ -1,0 +1,99 @@
+# PhishGuard AI configuration. Secrets live in .env (referenced by *_env keys), never here.
+app:
+  name: PhishGuard AI
+  timezone: Asia/Karachi
+  log_level: INFO
+
+llm:
+  provider: groq
+  api_key_env: GROQ_API_KEY
+  supervisor_model: openai/gpt-oss-120b      # planning, verification, final report
+  worker_model: openai/gpt-oss-20b           # fast specialist agents
+  temperature: 0.1
+  max_tokens: 1500
+  timeout_sec: 30
+  max_retries: 3
+  max_iterations: 2                           # supervisor reflect loop cap
+  max_email_chars_to_llm: 6000
+  redact_pii: false                           # mask email addresses / phone numbers before LLM calls
+
+email:
+  imap_host: imap.gmail.com
+  imap_port: 993
+  user_env: EMAIL_USER
+  password_env: EMAIL_APP_PASSWORD
+  folder: INBOX
+  mode: idle            # idle | poll
+  poll_interval_sec: 30
+  fetch_unseen_only: false   # (unused) new mail is tracked by Gmail UID, so read / self-sent mail is caught too
+  mark_as_read: false
+  backfill_last_n: 20   # analyse up to N recent emails on first start (only from start_date onward)
+  start_date: today     # ignore older mail: "today" (date the monitor starts) or a date like 2026-11-11
+
+models:
+  spam:
+    path: models/email_spam
+    file: linear_svm.joblib
+  phish:
+    path: models/phish_link/distilbert
+    preprocess: models/phish_link/preprocess.py
+    max_len: 256
+  device: auto          # auto | cuda | cpu
+  max_links_per_email: 15
+
+thresholds:
+  spam: 0.50
+  phish_url: 0.50
+  uncertain_band: [0.30, 0.70]
+
+agents:
+  run_when: flagged_or_uncertain   # always | flagged_or_uncertain | never
+  enabled: [email_analysis, url_domain, threat_intel, evidence_verifier, risk_assessment, reporting]
+  max_concurrent_investigations: 2
+
+tools:
+  whois:
+    enabled: true
+    timeout_sec: 6
+    cache_ttl_h: 168
+  fetch_page:
+    enabled: true
+    timeout_sec: 8
+    max_bytes: 1000000
+    max_redirects: 5
+    block_private_ips: true
+  safe_browsing:
+    enabled: true
+    api_key_env: GOOGLE_SAFE_BROWSING_KEY
+    cache_ttl_h: 6
+
+risk:
+  weights:
+    spam: 25
+    max_url_phish: 35
+    safe_browsing_hit: 40
+    new_domain: 10
+    header_auth_fail: 10
+    reply_to_mismatch: 5
+    url_heuristics: 10
+    verified_sender: -10     # trust credit when Gmail verified the sender (DMARC / SPF+DKIM pass, no spoofing)
+    content_lures: 15        # urgency / threat / credential request / prize bait / generic greeting (3+ = full)
+    ai_content_verdict: 20   # Email-analysis agent says Phishing/Malicious (x its confidence)
+    llm_adjust_max: 15
+  new_domain_days: 30
+  severity: {low: 30, medium: 60, high: 85}       # score >= high -> Critical
+  labels:   {suspicious: 30, phishing: 60, malicious: 85}
+
+actions:
+  enabled: false
+  quarantine_folder: PhishGuard-Quarantine
+  at_severity: Critical
+
+storage:
+  db_path: data/phishguard.db
+  reports_dir: reports
+
+ui:
+  real_email_only: true     # dashboards list only real Gmail emails from email.start_date onward
+  auto_refresh_sec: 5
+  page_size: 50

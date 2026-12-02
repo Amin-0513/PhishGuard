@@ -1,0 +1,26 @@
+# Pinned versions for the Docker image (same as the local .venv).
+# scikit-learn MUST match the version the spam model (linear_svm.joblib) was saved with.
+# torch comes from the CPU-only index (see Dockerfile) - no 2 GB CUDA download.
+torch==2.15.0
+transformers==5.22.2
+scikit-learn==1.9.1
+joblib==1.6.0
+numpy==2.5.4
+pandas==3.1.1
+streamlit==1.67.0
+streamlit-autorefresh==1.0.1
+langgraph==1.2.20
+langgraph-checkpoint-sqlite==3.1.3
+langchain-groq==1.1.3
+langchain-core==1.7.7
+pydantic==2.14.3
+pydantic-settings==2.16.2
+python-dotenv==1.2.4
+PyYAML==6.0.3
+imap-tools==1.16.0
+python-whois==0.9.6
+requests==2.34.2
+beautifulsoup4==4.15.0
+tldextract==5.4.0
+idna==3.20
+plotly==7.1.0

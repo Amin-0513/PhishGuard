@@ -1,0 +1,35 @@
+[
+  {
+    "Algorithm": "Multinomial Naive Bayes",
+    "Accuracy": 0.8938,
+    "Precision": 0.9876176324913324,
+    "Recall": 0.7976,
+    "F1": 0.8824961274618278,
+    "ROC-AUC": 0.9844448,
+    "FPR": 0.01,
+    "Train time (s)": 5.2,
+    "Latency (ms/page)": 3.169
+  },
+  {
+    "Algorithm": "Linear SVM (TF-IDF)",
+    "Accuracy": 0.938,
+    "Precision": 0.9823788546255506,
+    "Recall": 0.892,
+    "F1": 0.9350104821802935,
+    "ROC-AUC": 0.98891472,
+    "FPR": 0.016,
+    "Train time (s)": 6.0,
+    "Latency (ms/page)": 3.926
+  },
+  {
+    "Algorithm": "DistilBERT",
+    "Accuracy": 0.9704,
+    "Precision": 0.9839506172839506,
+    "Recall": 0.9564,
+    "F1": 0.9699797160243407,
+    "ROC-AUC": 0.99509072,
+    "FPR": 0.0156,
+    "Train time (s)": 43.1,
+    "Latency (ms/page)": 4.823
+  }
+]

@@ -1,0 +1,44 @@
+# PhishGuard AI - dark security-console theme (locked dark).
+# All text colours pass WCAG AA (>= 4.5:1) on background #0B0F14 and surfaces #121821 / #1A2230.
+
+[theme]
+base = "dark"
+primaryColor = "#2F6FE0"             # buttons / active (white label = 4.7:1)
+linkColor = "#5B9BFF"                # 6.9:1 on background
+backgroundColor = "#0B0F14"
+secondaryBackgroundColor = "#121821" # widgets, cards
+textColor = "#E6EAF0"                # 15.9:1
+borderColor = "#263040"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "8px"
+buttonRadius = "8px"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+codeFontSize = "12.5px"
+codeBackgroundColor = "#0F141B"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["28px", "22px", "18px", "15px", "14px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+metricValueFontSize = "26px"
+metricValueFontWeight = 600
+linkUnderline = false
+
+# semantic colours used by st.badge / :color[] / alerts  (severity scale)
+greenColor = "#34C77B"    # safe / legitimate      8.8:1
+blueColor = "#4CB8F5"     # low / info             8.7:1
+yellowColor = "#F2B53A"   # medium / suspicious   10.5:1
+orangeColor = "#FF8A4C"   # high / phishing        8.2:1
+redColor = "#FF5C6C"      # critical / malicious   6.4:1
+grayColor = "#7E8998"     # muted                  5.4:1
+violetColor = "#A78BFA"
+
+chartCategoricalColors = ["#34C77B", "#F2B53A", "#FF8A4C", "#FF5C6C", "#4CB8F5", "#A78BFA", "#7E8998"]
+dataframeHeaderBackgroundColor = "#1A2230"
+dataframeBorderColor = "#263040"
+
+[theme.sidebar]
+backgroundColor = "#0F141B"
+secondaryBackgroundColor = "#161D27"
+borderColor = "#222B38"
